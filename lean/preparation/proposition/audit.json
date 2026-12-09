@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Both sizes may equal two, and the quantifiers include equal sizes and asymmetric sizes in either order.",
+      "clause": "graph-and-domain",
+      "conclusion": "The strict comparison must hold for every allowed pair of sizes and every edge of the corresponding graph.",
+      "definitions": "The graph on Fin a disjoint union Fin b contains all cross edges, and its edge set consists of unordered pairs.",
+      "dependencies": "Mathlib supplies Fin, the disjoint sum type, completeBipartiteGraph and its unordered edgeSet.",
+      "hypotheses": "For integer cardinalities, greater than one is exactly at least two. Neither part has a fixed size.",
+      "nonvacuity": "Each of the two parts is nonempty, so choosing a vertex from each part gives an admissible edge.",
+      "quantifiers": "Every pair of integer part sizes at least two and every actual edge are quantified. Lean uses natural cardinalities.",
+      "scope_and_credit": "Problem 5.1 is the full question of Haritha and Chithra, extending the two small-part families presented in the paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At equal vertices the distance is zero and the identity entry is one. At distinct vertices the identity term vanishes.",
+      "clause": "distance-seidel-matrix",
+      "conclusion": "Both energy expressions use the real symmetric matrix of the displayed equation on page two, with zero diagonal.",
+      "definitions": "The real entry is one minus the identity indicator minus twice the shortest-path distance. This is J minus I minus twice D.",
+      "dependencies": "SimpleGraph.dist gives shortest-path distance here, and Matrix.of assembles the finite matrix over the real numbers.",
+      "hypotheses": "The source sets up finite connected simple graphs. Both graphs in the target are finite, simple and connected.",
+      "nonvacuity": "An original cross edge has distance one and gives an off-diagonal entry of minus one.",
+      "quantifiers": "The same matrix entry formula applies to every vertex pair of either graph, including a vertex paired with itself.",
+      "scope_and_credit": "The equation on page two, Theorem 5.1 and the proof of Theorem 5.2 support zero diagonal. The literal otherwise branch would give diagonal one.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A repeated eigenvalue keeps its multiplicity and a zero eigenvalue contributes zero to the sum.",
+      "clause": "spectral-energy",
+      "conclusion": "The energy on each side is the absolute spectral sum prescribed in the paper.",
+      "definitions": "For a real symmetric matrix the real characteristic roots are its eigenvalues with multiplicities. The definition sums their absolute values.",
+      "dependencies": "Mathlib supplies real matrix characteristic polynomials, multiset roots, absolute values and sums. The spectral theorem identifies the roots.",
+      "hypotheses": "Both matrices are symmetric because graph distance, the identity and the all-ones matrix are symmetric.",
+      "nonvacuity": "The size bounds give at least four vertices. Each of the two symmetric matrices has a nonempty real spectrum.",
+      "quantifiers": "The sum uses the entire list of eigenvalues, with each repeated value appearing according to its multiplicity.",
+      "scope_and_credit": "Haritha and Chithra define this energy on page two and apply it to the two graphs in Problem 5.1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At sizes two and two, deleting any edge from the four-cycle leaves a path on all four vertices.",
+      "clause": "single-edge-deletion",
+      "conclusion": "The right-hand argument of the Lean comparison is the energy after that single deletion on the original finite carrier.",
+      "definitions": "Deleting the singleton edge set preserves the vertex carrier and keeps every edge other than the selected edge.",
+      "dependencies": "The Mathlib deleteEdges operation acts on a singleton unordered edge set, and the replacement walk uses retained cross edges.",
+      "hypotheses": "The given edge is a cross edge. Each part has enough vertices to choose another vertex distinct from that endpoint.",
+      "nonvacuity": "Through a second vertex of each part there is a three-edge walk between the endpoints of the deleted edge. Connectivity follows.",
+      "quantifiers": "Each edge selected by the universal binder is removed separately under the same two size hypotheses.",
+      "scope_and_credit": "Theorem 5.1 and Problem 5.1 of the source concern one edge deleted from the specified complete bipartite graph.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal energies would fail the conclusion. The strict comparison is required even at the smallest size pair.",
+      "clause": "strict-increase",
+      "conclusion": "The paper puts the deleted graph on the greater-than side. Lean writes the equivalent strict less-than inequality with the original graph first.",
+      "definitions": "Each side uses the same distance Seidel energy function. Lean places the energy of the original graph before its less-than sign.",
+      "dependencies": "The comparison uses strict order on the real numbers, and both compared quantities are finite real spectral sums.",
+      "hypotheses": "The target assumes both lower bounds and edge membership. These give connected graphs before and after deletion.",
+      "nonvacuity": "At part sizes two and two there are four candidate edges, and the energy is defined for each resulting connected graph.",
+      "quantifiers": "The comparison is inside both universal part-size binders and the universal binder over the original edge set.",
+      "scope_and_credit": "The general question belongs to Haritha and Chithra. TrureTuring supplies the later affirmative Lean result for the zero-diagonal equation.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "edf813c0403de35aa655fa4c4625d237d0c3f910d1e8438d3bc0f34e2e6da6ca",
+  "repository": "lean4human/L4H-20261209-215137-0EAA-HarithaChithraDistanceSeidelEnergyProblem51",
+  "reviewer_operation": "site-review-uezvqSX375XOhFkhYGllTakyk-hTLHY2W2KXMoTHxLI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README and Lean target cover the complete question on page 13, including both part sizes, all actual edges, singleton deletion on the unchanged vertex carrier and the strict direction. Page two supplies the matrix equation and energy definition. The zero diagonal is confirmed by the matrix on page 11 and the proof on page 13. The size bounds imply connectivity of the deleted graph by a three-edge replacement walk. The introduction announces the same question, and the adjacent propositions present the two smaller families. The paper’s remaining sections and back matter supply no independent open clause of this question.",
+  "source_digest": "2440bba9cce3af12aff4842f3b1d3cf8dded999f8ec3322fc75f14289925661d",
+  "target_id": "proposition"
+}
