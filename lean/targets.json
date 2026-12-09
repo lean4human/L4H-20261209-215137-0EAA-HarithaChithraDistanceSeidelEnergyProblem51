@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261209-215137-0EAA-HarithaChithraDistanceSeidelEnergyProblem51",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a finite connected simple graph $H$, let $D(H)$ be its shortest-path distance matrix, $J$ the all-ones matrix, and $I$ the identity matrix, all indexed by the vertices of $H$. Use the paper's matrix equation\n$$\nD^S(H)=J-I-2D(H).\n$$\nThe distance Seidel energy $E_{D^S}(H)$ is the sum of the absolute values of the eigenvalues of this real symmetric matrix, counted with multiplicity.\n\nFor all integers $a,b\\ge 2$ and every edge $e$ of the complete bipartite graph $K_{a,b}$, is\n$$\nE_{D^S}(K_{a,b}-e)>E_{D^S}(K_{a,b})?\n$$",
+          "title": "Haritha–Chithra Problem 5.1 on distance Seidel energy after deleting an edge",
+          "value": "The problem asks whether making one edge unavailable always increases the absolute spectral sum of the resulting distance matrix transform, extending the two families handled in the paper."
+        },
+        "zh": {
+          "statement": "设 $H$ 是有限连通简单图，$D(H)$ 是最短路距离矩阵，$J$ 是全一矩阵，$I$ 是单位矩阵，三者均以 $H$ 的顶点为行列指标。采用论文中的矩阵等式\n$$\nD^S(H)=J-I-2D(H).\n$$\n距离 Seidel 能量 $E_{D^S}(H)$ 是这个实对称矩阵的特征值绝对值之和，按重数计入各特征值。\n\n对所有整数 $a,b\\ge 2$ 和完全二部图 $K_{a,b}$ 的任意一条边 $e$，下式是否成立？\n$$\nE_{D^S}(K_{a,b}-e)>E_{D^S}(K_{a,b})?\n$$",
+          "title": "Haritha–Chithra 问题 5.1 中完全二部图删边后的距离 Seidel 能量",
+          "value": "原文处理了一侧大小为 2 或 3 的两类完全二部图。此题问在所有允许的部大小下，删除任意一条边是否都会增大距离 Seidel 矩阵的特征值绝对值之和。"
+        }
+      },
+      "source": {
+        "authors": [
+          "T. Haritha",
+          "A. V. Chithra"
+        ],
+        "locator": "Section 5, Problem 5.1, printed and PDF p. 13. The matrix and energy are defined in Section 1, p. 2.",
+        "path": "README.md",
+        "prior_credit": "T. Haritha and A. V. Chithra pose Problem 5.1 and prove the cases with one part of size two or three in Propositions 5.2 and 5.3. The cited TrureTuring declaration proves the full inequality for the paper’s zero-diagonal matrix equation.",
+        "revision": "bee34cc2556fa8f773a9034953c84dc2cbb65dfb",
+        "sha256": "2440bba9cce3af12aff4842f3b1d3cf8dded999f8ec3322fc75f14289925661d"
+      },
+      "state": "preparing",
+      "target_digest": "054fd2f207f5820649cd3041a1e3d336f9c9fd7d080da7bb405b54c761db18ee"
+    }
+  }
 }
