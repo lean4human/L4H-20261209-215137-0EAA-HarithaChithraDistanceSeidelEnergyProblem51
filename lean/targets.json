@@ -24,6 +24,30 @@
           "value": "原文处理了一侧大小为 2 或 3 的两类完全二部图。此题问在所有允许的部大小下，删除任意一条边是否都会增大距离 Seidel 矩阵的特征值绝对值之和。"
         }
       },
+      "review": {
+        "boundary_cases": "Sizes two and two are included. One deletion leaves a path in this case. Equality fails the strict conclusion.",
+        "correspondence": {
+          "conclusion": "The energy before deletion is strictly less than the energy after deleting the selected edge.",
+          "correspondence": "Fin a and Fin b are the two parts, edgeSet gives unordered edges and deleteEdges of the singleton keeps the carrier fixed. Matrix and energy definitions agree with the display in the source.",
+          "definitions": "The page two equation D^S = J − I − 2D and the sum of absolute eigenvalues with multiplicity define the two energies. The source uses zero diagonal in Theorems 5.1 and 5.2.",
+          "hypotheses": "Both part sizes are at least two and the chosen edge belongs to the complete bipartite graph. Both graphs are connected under these bounds.",
+          "reviewer": "site-review-uezvqSX375XOhFkhYGllTakyk-hTLHY2W2KXMoTHxLI",
+          "scope": "The introduction announces this same full question. Propositions 5.2 and 5.3 present its two smaller families. The target uses the zero-diagonal convention of the paper’s displayed matrix equation.",
+          "source_statement": "Section 5, Problem 5.1, printed and PDF page 13 of arXiv:2210.05940v2 asks for strict energy increase after deleting any edge of K_{a,b} for a,b greater than one."
+        },
+        "dependencies": "The target imports Mathlib for the graph, distance, deletion, matrix and characteristic root definitions. The full Lean proof is a later TrureTuring contribution.",
+        "domains": "Natural a and b cover all integer size pairs at least two. Each matrix is indexed by Fin a disjoint union Fin b and the deleted edge belongs to the original graph.",
+        "evidence": {
+          "audit_sha256": "78f388a52be7c329fdeadb557645e3b0ae24efde0546a4f9f06d9a3a229f9717",
+          "owner_pull_request": 1,
+          "proposal_sha256": "edf813c0403de35aa655fa4c4625d237d0c3f910d1e8438d3bc0f34e2e6da6ca"
+        },
+        "nonvacuity": "Each size pair admits a cross edge. For any such edge, the other vertex chosen in each part provides a three-edge replacement walk.",
+        "preparer": "site-publication-bee34cc2556fa8f773a9034953c84dc2cbb65dfb",
+        "reviewer": "site-review-uezvqSX375XOhFkhYGllTakyk-hTLHY2W2KXMoTHxLI",
+        "source_sha256": "2440bba9cce3af12aff4842f3b1d3cf8dded999f8ec3322fc75f14289925661d",
+        "target_digest": "054fd2f207f5820649cd3041a1e3d336f9c9fd7d080da7bb405b54c761db18ee"
+      },
       "source": {
         "authors": [
           "T. Haritha",
@@ -35,7 +59,7 @@
         "revision": "bee34cc2556fa8f773a9034953c84dc2cbb65dfb",
         "sha256": "2440bba9cce3af12aff4842f3b1d3cf8dded999f8ec3322fc75f14289925661d"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "054fd2f207f5820649cd3041a1e3d336f9c9fd7d080da7bb405b54c761db18ee"
     }
   }
